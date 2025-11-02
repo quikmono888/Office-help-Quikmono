@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Réinstaller Windows 10 — Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/gh/calcom/font@v2/fonts.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero" style="min-height: 30vh;">
+      <div class="bg-orbs" aria-hidden="true"></div>
+      <div class="hero-content">
+        <h1>Réinstaller Windows 10</h1>
+        <p class="byline">Guide étape par étape</p>
+      </div>
+    </header>
+
+    <main class="container">
+      <h2>Étapes</h2>
+      <ol class="steps">
+        <li>Sauvegardez vos fichiers importants.</li>
+        <li>Téléchargez l’outil “Media Creation Tool” pour Windows 10 depuis Microsoft.</li>
+        <li>Créez une clé USB d’installation (8 Go minimum).</li>
+        <li>Démarrez sur la clé USB et choisissez “Installer maintenant”.</li>
+        <li>“Personnalisé” pour installation propre, sélection du disque.</li>
+        <li>Laissez l’installation se terminer. Le PC redémarre plusieurs fois.</li>
+        <li>Installez les pilotes (Windows Update + site du constructeur) et vos applications.</li>
+        <li>Restaurez votre sauvegarde.</li>
+      </ol>
+      <p class="note">Astuce: Windows 10 accepte souvent les clés Windows 7/8 pour l’activation.</p>
+
+      <div style="margin-top:2rem; display:flex; gap:.75rem; flex-wrap:wrap;">
+        <a class="back-top" href="windows-select.html">← Changer de version</a>
+        <a class="back-top" href="index.html#categories">← Retour aux catégories</a>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>© Quikmono</p>
+    </footer>
+
+    <!-- Loading overlay -->
+    <div id="loading-overlay" aria-hidden="true">
+      <div class="loader" role="status" aria-label="Chargement">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>

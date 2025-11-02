@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Iframe Chat (Firestore)</title>
+  <style>
+    body{font-family:system-ui,Segoe UI,Roboto,Arial;margin:0;background:#f5f7fb}
+    .app{max-width:480px;margin:12px auto;border-radius:12px;box-shadow:0 6px 18px rgba(12,20,40,.08);overflow:hidden;background:#fff}
+    header{padding:12px 16px;border-bottom:1px solid #eee}
+    #messages{height:360px;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+    .msg{padding:8px 10px;border-radius:10px;max-width:78%}
+    .me{align-self:flex-end;background:#e6f7ff}
+    .other{align-self:flex-start;background:#f1f3f5}
+    form{display:flex;border-top:1px solid #eee}
+    input{flex:1;padding:10px;border:0;outline:none}
+    button{background:#0b76ff;border:0;color:#fff;padding:10px 14px}
+    .meta{font-size:13px;color:#666}
+
+    /* New: dark chat styling and persistent bottom message */
+    body.chat-dark { background: #000; color: #fff; }
+    body.chat-dark .app { background: transparent; box-shadow: none; max-width: 720px; margin: 12px auto; border-radius: 8px; }
+    body.chat-dark header { border-bottom: none; color: #fff; padding: 12px 16px; }
+    body.chat-dark .app .meta { color: rgba(255,255,255,0.8); }
+    body.chat-dark #messages { height: calc(100vh - 220px); background: transparent; padding: 16px; }
+    body.chat-dark .msg { background: rgba(255,255,255,0.06); color: #fff; }
+    body.chat-dark .me { background: rgba(255,255,255,0.08); align-self:flex-end; }
+    body.chat-dark form { border-top: 1px solid rgba(255,255,255,0.06); padding: 8px; background: rgba(0,0,0,0.3); position: relative; }
+    body.chat-dark input { background: rgba(255,255,255,0.03); color: #fff; border-radius: 6px; padding: 10px; }
+    body.chat-dark button { background: #1a73e8; color: #fff; border-radius: 6px; padding: 10px 12px; }
+
+    /* Fixed bottom message */
+    .bottom-note {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.0), rgba(0,0,0,0.8));
+      color: #fff;
+      text-align: center;
+      padding: 12px 16px;
+      font-size: 14px;
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body class="chat-dark">
+  <div class="app" role="application">
+    <header>
+      <div id="roomName" class="meta">Room: —</div>
+    </header>
+    <div id="messages" aria-live="polite"></div>
+    <form id="form">
+      <input id="input" autocomplete="off" placeholder="Écrire un message...\" />
+      <button>Envoyer</button>
+    </form>
+  </div>
+
+  <!-- Fixed bottom message to ask for games on Discord -->
+  <div class="bottom-note" aria-hidden="false">
+    Veuillez demander votre jeu À Quick mono — Il n'hésitera pas À vous le donner sur Discord
+  </div>
+
+  <!-- Firebase v9 modular SDK (remplacez par vos clés) -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/9.24.0/firebase-app.js';
+    import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp } from 'https://www.gstatic.com/firebasejs/9.24.0/firebase-firestore.js';
+
+    // --- Remplacez par votre config ---
+    const firebaseConfig = {
+      apiKey: "REPLACE_API_KEY",
+      authDomain: "REPLACE_PROJECT.firebaseapp.com",
+      projectId: "REPLACE_PROJECT",
+      // autres champs si besoin
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // Récupère le paramètre room de l'URL : ?room=mon-salon
+    const params = new URLSearchParams(location.search);
+    const room = params.get('room') || 'default-room';
+    document.getElementById('roomName').textContent = 'Room: ' + room;
+
+    const messagesEl = document.getElementById('messages');
+    const input = document.getElementById('input');
+    const form = document.getElementById('form');
+
+    // Identifiant simple côté client (UUID minimal)
+    const localSender = 'U' + Math.random().toString(36).slice(2,9);
+
+    // Référence sur une collection unique par room
+    const colRef = collection(db, 'rooms', room, 'messages');
+    const q = query(colRef, orderBy('ts'));
+
+    // Écoute en temps réel
+    onSnapshot(q, (snap) => {
+      messagesEl.innerHTML = '';
+      snap.docs.forEach(doc => {
+        const data = doc.data();
+        const div = document.createElement('div');
+        div.className = 'msg ' + (data.sender === localSender ? 'me' : 'other');
+        div.textContent = (data.sender ? data.sender + ': ' : '') + (data.text || '');
+        messagesEl.appendChild(div);
+      });
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const text = input.value.trim();
+      if(!text) return;
+      try{
+        await addDoc(colRef, { text, sender: localSender, ts: serverTimestamp() });
+        input.value = '';
+      }catch(err){
+        console.error(err);
+        alert('Erreur en envoyant le message. Vérifiez votre config Firebase.');
+      }
+    });
+
+    // NOTE: pour la production, ajoutez authentification, règles Firestore, validation.
+  </script>
+</body>
+</html>

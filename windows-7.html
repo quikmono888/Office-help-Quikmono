@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Réinstaller Windows 7 — Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/gh/calcom/font@v2/fonts.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero" style="min-height: 30vh;">
+      <div class="bg-orbs" aria-hidden="true"></div>
+      <div class="hero-content">
+        <h1>Réinstaller Windows 7</h1>
+        <p class="byline">Guide étape par étape (support terminé)</p>
+      </div>
+    </header>
+
+    <main class="container">
+      <h2>Étapes</h2>
+      <ol class="steps">
+        <li>Sauvegardez vos fichiers importants.</li>
+        <li>Munissez-vous d’un ISO officiel de Windows 7 et d’une clé valide (attention aux sources).</li>
+        <li>Créez une clé USB bootable (Rufus ou outil équivalent).</li>
+        <li>Démarrez sur la clé USB et lancez l’installation.</li>
+        <li>Sélectionnez “Personnalisé”, choisissez votre partition/disque.</li>
+        <li>Terminez l’installation puis installez les pilotes manuellement (constructeur).</li>
+        <li>Installez vos applications et restaurez vos données.</li>
+      </ol>
+      <p class="note">Attention: Windows 7 n’est plus supporté par Microsoft. Risques de sécurité importants — privilégiez Windows 10 ou 11.</p>
+
+      <div style="margin-top:2rem; display:flex; gap:.75rem; flex-wrap:wrap;">
+        <a class="back-top" href="windows-select.html">← Changer de version</a>
+        <a class="back-top" href="index.html#categories">← Retour aux catégories</a>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p> Quikmono</p>
+    </footer>
+
+    <!-- Loading overlay -->
+    <div id="loading-overlay" aria-hidden="true">
+      <div class="loader" role="status" aria-label="Chargement">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
